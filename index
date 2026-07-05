@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deniz Patisserie - Hızlı Sipariş</title>
+    <style>
+        :root {
+            --primary-color: #d4a373; /* Pastane konseptine uygun sıcak bir altın/kahve tonu */
+            --bg-color: #fefae0;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 100%;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .header h1 {
+            color: var(--primary-color);
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+        .header p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .submit-btn {
+            background-color: #25D366; /* WhatsApp Yeşili */
+            color: white;
+            border: none;
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: #1ebe5d;
+        }
+        .note {
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Deniz Patisserie</h1>
+        <p>Özel Tasarım Pastalar & Fırın Lezzetleri 🍰</p>
+    </div>
+
+    <form id="orderForm">
+        <div class="form-group">
+            <label for="name">Adınız Soyadınız</label>
+            <input type="text" id="name" required placeholder="Örn: Ayşe Yılmaz">
+        </div>
+
+        <div class="form-group">
+            <label for="product">Ürün Kategorisi</label>
+            <select id="product" required>
+                <option value="Özel Tasarım Pasta">Özel Tasarım Pasta</option>
+                <option value="Günlük Taze Pasta">Günlük Taze Pasta</option>
+                <option value="Tatlı/Tuzlu Çeşitleri">Tatlı/Tuzlu Çeşitleri</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="portion">Porsiyon / Kişi Sayısı</label>
+            <input type="text" id="portion" placeholder="Örn: 10-12 Kişilik">
+        </div>
+
+        <div class="form-group">
+            <label for="date">Teslimat Tarihi</label>
+            <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+            <label for="details">Ekstra Detaylar (Aroma, Üzerine Yazılacak Yazı vb.)</label>
+            <textarea id="details" rows="3" placeholder="Örn: İçi çikolatalı olsun, üzerine 'İyi ki doğdun' yazılsın..."></textarea>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="sendToWhatsApp()">Siparişi WhatsApp'a Gönder 📲</button>
+        
+        <p class="note">Not: Referans bir modeliniz varsa, mesajı gönderdikten sonra WhatsApp üzerinden fotoğrafını iletebilirsiniz. 📸</p>
+    </form>
+</div>
+
+<script>
+    function sendToWhatsApp() {
+        const name = document.getElementById('name').value;
+        const product = document.getElementById('product').value;
+        const portion = document.getElementById('portion').value;
+        const date = document.getElementById('date').value;
+        const details = document.getElementById('details').value;
+
+        if(!name || !date) {
+            alert("Lütfen adınızı ve teslimat tarihini doldurun.");
+            return;
+        }
+
+        // WhatsApp Mesaj Taslağı Oluşturma
+        let message = `*YENİ SİPARİŞ TALEBİ* 🎂\n\n`;
+        message += `*Müşteri:* ${name}\n`;
+        message += `*Kategori:* ${product}\n`;
+        if(portion) message += `*Kişi Sayısı:* ${portion}\n`;
+        message += `*Teslimat Tarihi:* ${date}\n`;
+        if(details) message += `*Detaylar:* ${details}\n\n`;
+        message += `_(Aklınızdaki örnek pasta fotoğrafını bu mesajın hemen ardından iletebilirsiniz)_`;
+
+        // Mesajı URL formatına çevirme
+        const encodedMessage = encodeURIComponent(message);
+        
+        // İşletmenin Numarası
+        const phoneNumber = "905079234761"; 
+        
+        // Yeni sekmede WhatsApp aç
+        window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
